@@ -1,8 +1,8 @@
-# 📚 INDEX — AI EMPLOYEE DELIVERABLES PACKAGE (v11.0 — Command Dashboard & Ecosystem Platform)
+# 📚 INDEX — AI EMPLOYEE DELIVERABLES PACKAGE (v12.0 — Production-Ready + Deployed)
 
 **PT Waskita Cakrawarti Digital · Sovereign Workforce OS**
-**Total:** 39 dokumen · 7 worker · 19 Canon Laws · 2 JSON maps
-**Last updated:** 27 April 2026 · Session 11
+**Total:** 40 dokumen · 7 worker · 19 Canon Laws · 2 JSON maps
+**Last updated:** 27 April 2026 · Session 12
 
 ---
 
@@ -32,7 +32,8 @@
 | 5 | `DOC-28-ADR016-OPSI-A-EXECUTION-PLAYBOOK.md` | Sign & Go: Day 0 → Day 180 | v1.0 |
 | 6 | `DOC-29-L4-VERTICAL-PRODUCT-REVENUE-STRATEGY.md` | L4 fast cash: Ring 1/2 + fork playbook | v1.0 |
 | 7 | `DOC-30-VERTICAL-CALL-PRODUCT-CONVERSATION-TOOL.md` | Sales tool SPA v10 | v1.0 |
-| 8 | 🆕 **`DOC-31-COMMAND-DASHBOARD-ECOSYSTEM-PLATFORM.md`** | **Full ecosystem platform v11** | ⭐ **v1.0** |
+| 8 | `DOC-31-COMMAND-DASHBOARD-ECOSYSTEM-PLATFORM.md` | Full ecosystem platform v11 | v1.0 |
+| 9 | 🆕 **`DOC-32-PRODUCTION-READY-COMMAND-DASHBOARD.md`** | **Production deploy + infra v12** | ⭐ **v1.0** |
 
 ### Tier 2 — Arsitektur & Roadmap
 
@@ -95,7 +96,9 @@
 | Command Center (Hub v6) | `sovereign-cmd-center.pages.dev` | ✅ LIVE |
 | Sovereign OS Platform | `sovereign-os-platform.pages.dev` | ✅ LIVE |
 | Lane Eco Budget Control | `lane-eco-budget-control.pages.dev` | ✅ LIVE |
-| **Command Dashboard v11** | **Sandbox / Cloudflare Pages** | ⭐ **SESSION 11** |
+| Command Dashboard v11 | Sandbox | Session 11 |
+| **Command Dashboard v12** | **`sovereign-workforce-os.pages.dev`** | ⭐ **LIVE SESSION 12** |
+| **GitHub** | **`github.com/ganihypha/Dashboard-waskita-digital`** | ⭐ **PUSHED** |
 
 ---
 

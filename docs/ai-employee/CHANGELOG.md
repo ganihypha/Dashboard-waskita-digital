@@ -1,5 +1,36 @@
 # CHANGELOG — AI EMPLOYEE MASTERPLAN PACKAGE
 
+## [v12.0] — 2026-04-27 · Session 12 — Production-Ready + Cloudflare Deploy + GitHub Push
+
+### Added (1 new document + 1 new section)
+- **DOC-32-PRODUCTION-READY-COMMAND-DASHBOARD.md** — Production deployment documentation: Cloudflare Pages deploy (`sovereign-workforce-os.pages.dev`), GitHub push (`ganihypha/Dashboard-waskita-digital`), new Infrastructure Readiness Dashboard section, enhanced data model (9 entities, 12 API endpoints).
+- **Infrastructure Readiness Dashboard** — New section in web app: 4-category production checklist (Deployment, Database & Storage, Security & Compliance, Monitoring) with 20 items + Deployment Topology table per repo showing D1/KV/R2 bindings.
+
+### Enhanced (Data Model + Sections)
+- Repos: added `d1`, `kv`, `r2`, `techStack` fields (13 → 17 fields per repo)
+- Rings: added `kpiTarget`, `contractMin` fields (16 → 18 fields)
+- Layers: added `dataStore` field showing storage bindings per layer
+- New data entities: `CANON_LAWS` (8 laws with severity), `INFRA_CHECKLIST` (4 categories, 20 items)
+- API: added `/api/infra`, `/api/canon`, `/api/health` endpoints (10 → 12)
+- Worker bundle optimized: 112 KB → 100 KB, page size 170 KB → 141 KB
+- Roadmap: added KPI per phase from DOC 02
+- Canon Laws: full 8-law display with critical/high severity
+
+### Production Deployment
+- ✅ Cloudflare Pages: `sovereign-workforce-os.pages.dev` (LIVE)
+- ✅ GitHub: `github.com/ganihypha/Dashboard-waskita-digital` (pushed)
+- ✅ Health endpoint: `/api/health` (status: ok)
+- ✅ 76 files committed, 31,329 insertions
+
+### Deliverables
+- `src/index.tsx` — ~80 KB (optimized from ~93 KB)
+- `DOC-32-PRODUCTION-READY-COMMAND-DASHBOARD.md` — ~100 lines
+- `INDEX.md` — updated to v12.0
+- `CHANGELOG.md` — updated to v12.0
+- Package: `sovereign-workforce-os-v12-session12.tar.gz`
+
+---
+
 ## [v11.0] — 2026-04-27 · Session 11 — Command Dashboard & Ecosystem Platform
 
 ### Added (1 new document — PLATFORM)
