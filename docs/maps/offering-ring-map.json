@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "meta": {
+    "title": "Sovereign Workforce OS — Offering Ring Map",
+    "description": "Machine-readable mirror of DOC 05 + DOC 03 §6. DOC 05 is source of truth for pricing; DOC 03 for topology.",
+    "version": "1.0.0",
+    "generated_at": "2026-04-22",
+    "umbrella": "Sovereign Workforce OS",
+    "owner": "Haidar Faras Maulia",
+    "org": "PT Waskita Cakrawarti Digital",
+    "classification": "INTERNAL — FOUNDER LEVEL — CONFIDENTIAL",
+    "source_of_truth": {
+      "pricing": "docs/05-OFFERING-RING.md v1.0",
+      "topology": "docs/03-ARCHITECTURE.md v1.0"
+    },
+    "price_freeze_until": "2026-10-22",
+    "currency": "IDR"
+  },
+  "rings": [
+    {
+      "ring": 1,
+      "name": "Vertical Outcome",
+      "intent": "Fast cash, proof of value",
+      "layer": "L4",
+      "buyer": "UMKM, Calon Owner",
+      "setup_idr_range": [3000000, 7500000],
+      "monthly_idr_range": [300000, 750000],
+      "contract_min_months": 3,
+      "products": ["J", "N", "O"],
+      "owner_repos": ["pre-barber-and-coffee"],
+      "tier": "T1",
+      "kpi_close_rate": ">= 20%",
+      "kpi_churn_max": "<= 10% @ 3 months",
+      "delivery_days": "3-7",
+      "upsell_path": ["Ring 2", "Ring 3"]
+    },
+    {
+      "ring": 2,
+      "name": "White-Label Replication",
+      "intent": "Distribution scale, agency revenue",
+      "layer": "L4",
+      "buyer": "Agency, Konsultan",
+      "setup_idr_range": [10000000, 25000000],
+      "monthly_idr_range": [1000000, 3000000],
+      "contract_min_months": 6,
+      "products": ["K", "L", "M"],
+      "owner_repos": ["sovereign-vertical-wl-builder"],
+      "tier": "T2",
+      "kpi_white_label_active": ">= 5 per agency/holding in 6 months",
+      "delivery_weeks": "2-3",
+      "upsell_path": ["Ring 3", "Ring 7"]
+    },
+    {
+      "ring": 3,
+      "name": "Operational Control",
+      "intent": "Recurring SaaS, budget discipline",
+      "layer": "L2",
+      "buyer": "Operator Multi-Brand, AI-Heavy Team",
+      "setup_idr_range": [15000000, 40000000],
+      "monthly_idr_range": [2000000, 6000000],
+      "contract_min_months": 12,
+      "products": ["D", "E", "F"],
+      "owner_repos": ["Lane-eco-budget-control-system"],
+      "tier": "T3",
+      "kpi_ai_cost_savings": ">= 30% in 2 months",
+      "kpi_prompt_violation_max": "<= 2% per week",
+      "delivery_weeks": "2-4",
+      "upsell_path": ["Ring 4", "Ring 5"]
+    },
+    {
+      "ring": 4,
+      "name": "Private Command",
+      "intent": "High-ticket founder lock-in",
+      "layer": "L3",
+      "buyer": "Founder, Venture Builder",
+      "setup_idr_range": [35000000, 90000000],
+      "monthly_idr_range": [5000000, 15000000],
+      "contract_min_months": 12,
+      "products": ["G", "H", "I"],
+      "owner_repos": ["webapp", "Sovereign-ecosystem"],
+      "tier": "T4",
+      "kpi_founder_daily_active": ">= 5x/week",
+      "kpi_decision_velocity": "+50%",
+      "delivery_weeks": "4-6",
+      "upsell_path": ["Ring 5", "Ring 7"]
+    },
+    {
+      "ring": 5,
+      "name": "Enterprise Governance",
+      "intent": "Platform moat, massive ARR",
+      "layer": "L1",
+      "buyer": "Holding, Regulated",
+      "setup_idr_range": [50000000, 200000000],
+      "monthly_idr_range": [5000000, 15000000],
+      "contract_min_months": 24,
+      "products": ["A", "B", "C"],
+      "owner_repos": ["Sovereign-os-platform"],
+      "tier": "T5",
+      "kpi_nrr_min": ">= 110%",
+      "kpi_audit_findings": "0",
+      "kpi_enterprise_logo": ">= 1 per 6 months",
+      "delivery_weeks": "6-12",
+      "max_discount_pct": 20,
+      "discount_approval_required": true,
+      "upsell_path": ["Ring 7"]
+    },
+    {
+      "ring": 6,
+      "name": "Marketplace / Template",
+      "intent": "Passive tail revenue",
+      "layer": "Hub",
+      "buyer": "Semua segment (passive)",
+      "setup_idr_range": [0, 3000000],
+      "monthly_idr_range": [0, 500000],
+      "contract_min_months": 0,
+      "products": ["P", "L"],
+      "owner_repos": ["sovereign-marketplace", "webapp (katalog)"],
+      "tier": ["T1", "T2"],
+      "kpi_transactions_monthly": ">= 50 (F5 end)",
+      "kpi_gmv_monthly_idr": 30000000,
+      "delivery_mode": "self-serve instant",
+      "upsell_path": ["Ring 1", "Ring 2"]
+    },
+    {
+      "ring": 7,
+      "name": "Advisory & Retainer",
+      "intent": "Human-layer service premium",
+      "layer": "Hub",
+      "buyer": "Semua tier (add-on)",
+      "setup_idr_range": [0, 0],
+      "monthly_idr_range": [5000000, 20000000],
+      "contract_min_months": 3,
+      "products": ["F (advisory mode)", "M (advisory mode)"],
+      "owner_repos": ["sovereign-advisory-crm", "webapp (entry point)"],
+      "tier": "Add-on",
+      "kpi_retention_6mo": ">= 80%",
+      "kpi_nps": ">= 60",
+      "delivery_mode": "60-90 min sync sessions + async Slack/email",
+      "upsell_path": ["Strategic advisor Fase 4+"]
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "T1",
+      "name": "Entry",
+      "ring_primary": [1, 6],
+      "setup_idr_range": [3000000, 7500000],
+      "monthly_idr_range": [300000, 750000],
+      "buyer": "UMKM, Calon Owner",
+      "contract_min_months": 3,
+      "annual_prepay_max_discount_pct": 10
+    },
+    {
+      "tier": "T2",
+      "name": "White-Label",
+      "ring_primary": [2],
+      "setup_idr_range": [10000000, 25000000],
+      "monthly_idr_range": [1000000, 3000000],
+      "buyer": "Agency, Konsultan",
+      "contract_min_months": 6,
+      "annual_prepay_max_discount_pct": 10
+    },
+    {
+      "tier": "T3",
+      "name": "Control",
+      "ring_primary": [3],
+      "setup_idr_range": [15000000, 40000000],
+      "monthly_idr_range": [2000000, 6000000],
+      "buyer": "Operator Multi-Brand",
+      "contract_min_months": 12,
+      "annual_prepay_max_discount_pct": 15
+    },
+    {
+      "tier": "T4",
+      "name": "Founder",
+      "ring_primary": [4],
+      "setup_idr_range": [35000000, 90000000],
+      "monthly_idr_range": [5000000, 15000000],
+      "buyer": "Founder, Venture Builder",
+      "contract_min_months": 12,
+      "annual_prepay_max_discount_pct": 15
+    },
+    {
+      "tier": "T5",
+      "name": "Enterprise",
+      "ring_primary": [5],
+      "setup_idr_range": [50000000, 200000000],
+      "monthly_idr_range": [5000000, 15000000],
+      "buyer": "Holding, Regulated",
+      "contract_min_months": 24,
+      "annual_prepay_max_discount_pct": 15,
+      "max_discount_pct": 20,
+      "discount_approval_required": true
+    }
+  ],
+  "add_ons": [
+    { "name": "Custom flow / integrasi", "type": "one_time", "idr_range": [3000000, 10000000], "available_from_tier": "T2" },
+    { "name": "Governance retainer", "type": "monthly", "idr_range": [1500000, 5000000], "available_from_tier": "T3" },
+    { "name": "Strategic advisory (Ring 7)", "type": "monthly", "idr_range": [5000000, 20000000], "available_from_tier": "T1" },
+    { "name": "Premium SLA 99.9% + 24/7", "type": "monthly", "idr_range": [3000000, 20000000], "available_from_tier": "T4" },
+    { "name": "Private deployment", "type": "one_time", "idr_range": [10000000, 30000000], "available_from_tier": "T4" },
+    { "name": "Compliance pack SOC2/ISO", "type": "yearly", "idr_range": [20000000, 50000000], "available_from_tier": "T5" }
+  ],
+  "phase_activation": {
+    "description": "Ring × Fase activation matrix (mirror DOC 05 §6). Values: 'active' | 'prep' | 'inactive'.",
+    "phases": ["F0", "F1", "F2", "F3", "F4", "F5"],
+    "matrix": {
+      "Ring1": ["prep",    "prep",     "active",   "active",   "active",   "active"],
+      "Ring2": ["prep",    "prep",     "active",   "active",   "active",   "active"],
+      "Ring3": ["prep",    "prep",     "active",   "active",   "active",   "active"],
+      "Ring4": ["prep",    "prep",     "prep",     "active",   "active",   "active"],
+      "Ring5": ["prep",    "inactive", "inactive", "prep",     "active",   "active"],
+      "Ring6": ["inactive","inactive", "prep",     "prep",     "prep",     "active"],
+      "Ring7": ["inactive","prep",     "prep",     "active",   "active",   "active"]
+    }
+  },
+  "canon_guards": [
+    "Canon #9 Sell Per Layer — bundling hanya via add-on, bukan single SKU",
+    "Canon #11 Pricing Discipline — T5 discount max 20% tanpa approval founder, pricing frozen sampai 2026-10-22",
+    "Ring progression — klien tidak melompati Ring kecuali enterprise procurement (bypass sah)"
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "meta": {
+    "title": "Sovereign Workforce OS — 4 Paket Komersial Map",
+    "description": "Machine-readable mirror of DOC 13 (Master Package Architecture) + DOC 14 (Sales Playbook). Pricing authority remains DOC 05 + DOC 11.",
+    "version": "1.0.0",
+    "generated_at": "2026-04-23",
+    "umbrella": "Sovereign Workforce OS",
+    "owner": "Haidar Faras Maulia",
+    "org": "PT Waskita Cakrawarti Digital",
+    "classification": "INTERNAL — FOUNDER LEVEL — CONFIDENTIAL",
+    "source_of_truth": {
+      "pricing": "docs/canon/05-OFFERING-RING.md v1.0 + docs/canon/11-MASTER-DEEP-CRYSTAL.md v1.0",
+      "packaging": "docs/canon/13-MASTER-PACKAGE-ARCHITECTURE.md v1.0",
+      "sales_playbook": "docs/canon/14-PACKAGE-SALES-PLAYBOOK.md v1.0"
+    },
+    "adr_reference": "ADR-016 (DOC 13 packaging canonization, to be created)",
+    "price_freeze_until": "2026-10-22",
+    "currency": "IDR",
+    "canon_authority_rule": "If DOC 13 packaging narrative conflicts with DOC 05/11 pricing → DOC 05/11 wins; DOC 13 is repackaging layer only"
+  },
+  "packages": [
+    {
+      "id": "P1",
+      "code": "OPERATOR",
+      "name": "Operator Packs",
+      "tagline": "AI Workforce 24/7 untuk brand Anda — approval di HP.",
+      "pain_point": "Tim saya kekurangan bandwidth. AI tools biasa tidak punya approval gate atau audit trail.",
+      "canon_compliance_notes": "Canon #9 via per-SKU invoice; Canon #16 AI-role attached to Lane/Template, never standalone",
+      "buyer_primary": ["Agency kecil", "Operator SMB", "Multi-brand starter"],
+      "rings_included": [2, 3],
+      "layers_served": ["L2", "L4"],
+      "ai_roles_core": ["ai-growth-op-v1", "ai-sdr-op-v1", "ai-support-op-v1"],
+      "variants": [
+        {
+          "variant_id": "P1a",
+          "name": "Operator Entry (Agency-ready)",
+          "ring_canonical": 2,
+          "tier_canonical": "T2",
+          "setup_idr": 8000000,
+          "monthly_idr": 1500000,
+          "contract_months_min": 3,
+          "delivery_days": "7",
+          "includes": [
+            "1 Sector Playbook (dari Produk L, buyer's choice)",
+            "Template AI Growth (editable prompt library)",
+            "Template AI SDR (editable prompt library)",
+            "1 onboarding session 60 min",
+            "Audit trail starter (read-only ledger)"
+          ],
+          "ideal_buyer": "Agency kecil/solo konsultan yang mau rebrand ke 3-5 klien UMKM"
+        },
+        {
+          "variant_id": "P1b",
+          "name": "Operator Standard (Flagship)",
+          "ring_canonical": 3,
+          "tier_canonical": "T3",
+          "setup_idr": 15000000,
+          "monthly_idr_range": [4000000, 6500000],
+          "contract_months_min": 6,
+          "delivery_days": "14",
+          "includes": [
+            "Produk D — Lane Control Pack",
+            "2 AI-role aktif (pilih dari Growth Rp 2 jt, SDR Rp 2,5 jt, Support Rp 1,5 jt)",
+            "Audit trail real-time (Layer D basic read-only)",
+            "2 sesi onboarding (60 min × 2) + prompt calibration",
+            "Monthly scorecard review (async)"
+          ],
+          "ideal_buyer": "Operator SMB 1-3 brand, agency dengan 5+ klien retained"
+        },
+        {
+          "variant_id": "P1c",
+          "name": "Operator Premium (3-Role Bundle)",
+          "ring_canonical": 3,
+          "tier_canonical": "T3",
+          "setup_idr": 25000000,
+          "monthly_idr": 10000000,
+          "contract_months_min": 12,
+          "delivery_days": "21-28",
+          "includes": [
+            "Produk D — Lane Control Pack",
+            "Produk E — Prompt Budget Governance Pack",
+            "3 AI-role aktif (Growth + SDR + Support)",
+            "Full read+write audit trail (Layer D standard)",
+            "Weekly 1:1 onboarding (4 minggu) + prompt calibration sprint",
+            "Monthly business review (live 60 min)"
+          ],
+          "ideal_buyer": "Operator multi-brand, agency scale, founder yang outsource eksekusi mekanik"
+        }
+      ],
+      "outcome_metrics_90d": {
+        "draft_count_min": 300,
+        "accept_rate_min": 0.75,
+        "cost_savings_vs_hire_pct": 0.6,
+        "canon_violation_max": 0,
+        "audit_coverage_pct": 1.0
+      },
+      "pricing_rules": {
+        "discount_max_pct": 15,
+        "discount_approval_required": false,
+        "annual_prepay_max_discount_pct": 10,
+        "pilot_discount_first_3_clients_pct": 50,
+        "payment_schedule": "50% DP + 50% go-live (standard/premium); 100% upfront (entry)"
+      },
+      "upsell_path": ["P2", "P3"],
+      "gtm_priority": "HIGH — fast cash fase 1-2"
+    },
+    {
+      "id": "P2",
+      "code": "CONTROL",
+      "name": "Control Packs",
+      "tagline": "AI tim tidak liar lagi — budget, prompt, audit terkunci.",
+      "pain_point": "API bill meledak. Prompt inkonsisten. Board tanya governance report, kami tidak punya.",
+      "canon_compliance_notes": "Ring 3 Full + optional Ring 7 retainer; Layer D WORM standard",
+      "buyer_primary": ["Operator mature (AI spend > Rp 10 jt/mo)", "Agency scale enterprise-prep"],
+      "rings_included": [3, 7],
+      "layers_served": ["L2"],
+      "ai_roles_core": ["ai-finance-op-v1", "ai-qa-op-v1"],
+      "ai_roles_governance_scope": ["all_7_under_lane"],
+      "variants": [
+        {
+          "variant_id": "P2a",
+          "name": "Control Standard (Governance-First)",
+          "ring_canonical": 3,
+          "tier_canonical": "T3",
+          "setup_idr": 25000000,
+          "monthly_idr_range": [6000000, 8000000],
+          "contract_months_min": 12,
+          "delivery_days": "21-28",
+          "includes": [
+            "Produk D — Lane Control Pack",
+            "Produk E — Prompt Budget Governance Pack",
+            "Produk F — Master Architect Context Pack",
+            "2 AI-role optional (Finance Ops Rp 2 jt atau QA Rp 2 jt)",
+            "Audit trail live dashboard (Layer D standard, CSV export)",
+            "3 sesi onboarding + 1 governance audit session (by founder)",
+            "Monthly governance scorecard"
+          ],
+          "ideal_buyer": "Operator yang sudah pakai AI heavily tapi chaos, agency enterprise-prep"
+        },
+        {
+          "variant_id": "P2b",
+          "name": "Control Premium (+ Advisory Retainer)",
+          "ring_canonical": 3,
+          "ring_bundled": 7,
+          "tier_canonical": "T3",
+          "setup_idr": 40000000,
+          "monthly_idr": 10000000,
+          "contract_months_min": 12,
+          "delivery_days": "28",
+          "includes": [
+            "Semua isi P2a",
+            "Ring 7 Advisory — 2 sesi 90 min/bulan founder-level review",
+            "Monthly ADR custom untuk policy/governance evolution",
+            "Priority escalation (founder WA < 24 jam)",
+            "Quarterly compliance readiness audit (internal)"
+          ],
+          "ideal_buyer": "Agency siap enterprise push, operator yang mau upgrade ke P3 Q2 tahun depan"
+        }
+      ],
+      "outcome_metrics_90d": {
+        "api_cost_savings_pct_min": 0.4,
+        "prompt_violation_per_week_max": 1,
+        "audit_coverage_pct": 1.0,
+        "governance_report_lead_time": "1-click"
+      },
+      "pricing_rules": {
+        "discount_max_pct": 15,
+        "discount_approval_required": false,
+        "annual_prepay_max_discount_pct": 15,
+        "pilot_discount_first_3_clients_pct": 50,
+        "payment_schedule": "50% DP + 50% go-live (standard); 40-40-20 (premium)"
+      },
+      "upsell_path": ["P3"],
+      "gtm_priority": "HIGH — upsell natural dari P1 di month 6+"
+    },
+    {
+      "id": "P3",
+      "code": "COMMAND",
+      "name": "Command Packs",
+      "tagline": "Ruang komando eksekutif privat + Copilot yang briefing pagi, alert siang, revenue malam.",
+      "pain_point": "Dashboard tersebar di 7 tools. Saya ambil 30 keputusan/hari. Competitor move terdeteksi 2 minggu telat.",
+      "canon_compliance_notes": "Ring 4 L3 Private Tower; Copilot Canon #9 nempel Hub (Produk G) only; Canon #1 propose-only",
+      "buyer_primary": ["Founder portfolio", "Venture Builder", "Multi-brand owner"],
+      "rings_included": [4, 7],
+      "layers_served": ["L3"],
+      "ai_roles_core": ["ai-research-op-v1", "ai-copilot-v1", "ai-qa-op-v1", "ai-support-op-v1"],
+      "variants": [
+        {
+          "variant_id": "P3a",
+          "name": "Command Standard (Founder Console + Copilot)",
+          "ring_canonical": 4,
+          "tier_canonical": "T4",
+          "setup_idr": 50000000,
+          "monthly_idr": 15000000,
+          "contract_months_min": 12,
+          "delivery_days": "28-42",
+          "includes": [
+            "Produk G — Founder Command Center",
+            "Produk H — Private Sovereign Tower (single-tenant, custom subdomain)",
+            "Produk I — Revenue Intelligence Chamber",
+            "AI Research Operator (daily digest + on-demand brief)",
+            "Founder Copilot Chamber (daily briefing, alert, approval proposal — INCLUDED)",
+            "AI QA Operator (release notes + anomaly detection)",
+            "AI Support Operator (internal helpdesk + docs)",
+            "Weekly 1:1 founder↔founder (60 min × 3 bulan onboarding, lalu monthly)",
+            "Mobile push notification untuk approval urgent"
+          ],
+          "ideal_buyer": "Founder portfolio holding 3+ bisnis, VB, operator scale melampaui Control Pack"
+        },
+        {
+          "variant_id": "P3b",
+          "name": "Command Premium (+ Growth/SDR Execution)",
+          "ring_canonical": 4,
+          "ring_bundled": [3, 7],
+          "tier_canonical": "T4",
+          "setup_idr": 75000000,
+          "monthly_idr": 22000000,
+          "contract_months_min": 12,
+          "delivery_days": "42",
+          "includes": [
+            "Semua isi P3a",
+            "AI Growth Operator (executive-level content)",
+            "AI SDR Operator (C-level outreach untuk investor/partnership)",
+            "2 Ring 7 retainer session/bulan included",
+            "Private Slack channel dengan founder",
+            "Quarterly strategic offsite (async brief 20-halaman)"
+          ],
+          "ideal_buyer": "VB/founder fundraise atau scale aggressive (hire 10+ orang/tahun)"
+        }
+      ],
+      "outcome_metrics_90d": {
+        "founder_login_per_week_min": 5,
+        "copilot_brief_read_rate_min": 0.9,
+        "approval_latency_urgent_hours_max": 1,
+        "decision_velocity_improvement_pct": 0.5,
+        "competitor_move_detection_lt_24h_rate": 0.9
+      },
+      "pricing_rules": {
+        "discount_max_pct": 15,
+        "discount_approval_required": false,
+        "annual_prepay_max_discount_pct": 15,
+        "refund_policy": "Pro-rata refund bulan 3 if founder login < 5x/week 2 bulan pertama",
+        "payment_schedule": "50% DP + 50% go-live + first 3 months prepaid (standard); 40-30-30 + prepay (premium)"
+      },
+      "upsell_path": ["P4"],
+      "gtm_priority": "MEDIUM — fase 2-3, butuh Tower v0.5+ ready"
+    },
+    {
+      "id": "P4",
+      "code": "GOVERNANCE",
+      "name": "Governance Packs",
+      "tagline": "Lisensi enterprise audit-ready — multi-tenant, WORM ledger, SOC2-track, SLA 99.9%.",
+      "pain_point": "Compliance team butuh audit trail immutable. Holding 12 entitas butuh multi-tenant 100% isolation. CFO tandatangan kalau SOC2 roadmap + DPA + SLA 99.9% ready.",
+      "canon_compliance_notes": "Canon #7 Proof Before Scale ENFORCED (3 case study prerequisite); Canon #11 max 20% discount + founder sign-off; Canon #8 tenant isolation 100% (D1+KV+R2 terpisah)",
+      "buyer_primary": ["Holding middle-market", "Regulated enterprise (banking, HealthTech, EdTech)", "BUMN"],
+      "rings_included": [5, 4, 7],
+      "layers_served": ["L1"],
+      "ai_roles_core": "all_7_workforce_suite",
+      "variants": [
+        {
+          "variant_id": "P4a",
+          "name": "Governance Standard (Enterprise Platform)",
+          "ring_canonical": 5,
+          "tier_canonical": "T5",
+          "setup_idr": 100000000,
+          "monthly_idr": 40000000,
+          "monthly_breakdown": {
+            "platform_idr": 25000000,
+            "ai_suite_idr": 15000000
+          },
+          "contract_months_min": 24,
+          "delivery_days": "56-70",
+          "includes": [
+            "Produk A — Sovereign Governance Core",
+            "Produk B — AI Governance Operating Layer",
+            "Produk C — Multi-Tenant Control Platform",
+            "Full 7-AI-Role Workforce Suite",
+            "Layer D WORM Governance Ledger — FULL mode (hash chain + JWT approval + evidence R2)",
+            "Policy Engine custom rules per tenant/role/action",
+            "Compliance documentation pack (DPA, SOC2 roadmap, PDP mapping)",
+            "SLA 99.9% uptime + 24/7 monitoring",
+            "Dedicated Customer Success Manager",
+            "Quarterly Business Review (live 3 jam) + annual audit prep",
+            "2 Ring 7 retainer session/bulan included"
+          ],
+          "ideal_buyer": "Holding 5-15 entitas, middle-market regulated"
+        },
+        {
+          "variant_id": "P4b",
+          "name": "Governance Enterprise+ (Regulated Ready)",
+          "ring_canonical": 5,
+          "ring_bundled": [7],
+          "tier_canonical": "T5",
+          "setup_idr": 250000000,
+          "monthly_idr": 45000000,
+          "monthly_breakdown": {
+            "platform_idr": 25000000,
+            "ai_suite_idr": 15000000,
+            "premium_sla_idr": 5000000
+          },
+          "contract_months_min": 36,
+          "delivery_days": "70-112",
+          "includes": [
+            "Semua isi P4a",
+            "SOC2 Type I audit prep (Fase 4+ prerequisite)",
+            "ISO 27001 readiness roadmap",
+            "UU PDP (Indonesia) compliance package",
+            "Sektoral compliance mapping (OJK/Kominfo/Kemenkes)",
+            "Dedicated Cloudflare Enterprise zone",
+            "On-prem hybrid option",
+            "Annual compliance audit co-sponsored (Big 4 auditor)",
+            "Executive Sponsor (founder Haidar monthly 1:1)",
+            "4 Ring 7 retainer session/bulan + unlimited async escalation"
+          ],
+          "ideal_buyer": "Holding besar (BUMN, bank menengah+, regulated enterprise), DDQ-ready procurement"
+        }
+      ],
+      "outcome_metrics_12mo": {
+        "tenant_isolation_violation": 0,
+        "sla_uptime_min_pct": 0.999,
+        "audit_retention_years_min": 7,
+        "audit_finding_critical_max": 0,
+        "nrr_min_pct": 1.1,
+        "compliance_doc_export_lead_time": "1-click"
+      },
+      "pricing_rules": {
+        "discount_max_pct": 20,
+        "discount_approval_required": true,
+        "discount_approval_mechanism": "founder email / e-signature mandatory",
+        "annual_prepay_max_discount_pct": 15,
+        "free_trial": false,
+        "pilot_requirement_pre_enterprise": "Ring 3 paid DDQ Rp 25-50 jt × 3 bulan (Canon #7)",
+        "case_study_prerequisite_min": 3,
+        "payment_schedule": "30% DP + 30% pilot done + 40% go-live + first 6 months prepaid (standard); 20-20-30-30 + quarterly prepay (enterprise+)"
+      },
+      "upsell_path": ["multi-division-rollout", "holding-wide-expansion"],
+      "gtm_priority": "LOW (fase 3-4) — critical path Q2 2027, bukan 180-hari target"
+    }
+  ],
+  "funnel_rules": {
+    "progression": "Linear P1 → P2 → P3 → P4 (buyer boleh masuk di level mana saja sesuai maturity)",
+    "forbidden_jumps": [
+      {
+        "from": "UMKM Ring 1",
+        "to": "P1-P4",
+        "reason": "Canon #9 — UMKM tetap Ring 1 Vertical Outcome, bukan buyer paket"
+      },
+      {
+        "from": "Any tier without 3 case study",
+        "to": "P4",
+        "reason": "Canon #7 Proof Before Scale — P4 butuh 3 case study prerequisite"
+      },
+      {
+        "from": "Any tier without Ring 3 paid DDQ",
+        "to": "P4 direct",
+        "reason": "Canon #7 — enterprise tanpa paid DDQ = risk unmanaged"
+      }
+    ],
+    "cross_sell_mandatory": {
+      "ring_7_advisory": {
+        "trigger": "post-onboarding day-30 check-in",
+        "monthly_idr_range": [5000000, 20000000],
+        "retention_target_6mo": 0.8,
+        "applies_to_all_packages": true
+      }
+    }
+  },
+  "canon_compliance_matrix": {
+    "description": "18 Canon Laws check per package (must be all ✅ before launch)",
+    "critical_laws": [
+      {
+        "law_number": 9,
+        "name": "Sell Per Layer, Not All-at-Once",
+        "compliance_method": "Invoice WAJIB breakdown per-SKU kanonik; package = commercial wrapper, not fused SKU"
+      },
+      {
+        "law_number": 16,
+        "name": "AI-Role is Payload, Not SKU",
+        "compliance_method": "AI-role never sold standalone; always attached to Lane/Tower/Platform/Template"
+      },
+      {
+        "law_number": 11,
+        "name": "Governance Platform is Moat, Not Commodity",
+        "compliance_method": "P4 max 20% discount + founder sign-off; pricing frozen until 2026-10-22"
+      },
+      {
+        "law_number": 7,
+        "name": "Proof Before Scale",
+        "compliance_method": "P4 requires 3 published case studies; enterprise urgent must go via paid DDQ Ring 3"
+      },
+      {
+        "law_number": 17,
+        "name": "Every Agent Action Logs to Ledger",
+        "compliance_method": "All packages include ledger (basic/standard/full); P4 full WORM trigger"
+      }
+    ]
+  },
+  "revenue_projection": {
+    "description": "18-month MRR projection mirror DOC 13 §9.2",
+    "currency": "IDR",
+    "milestones": [
+      { "month": 3,  "p1": 1, "p2": 0, "p3": 0, "p4": 0, "ring7": 1, "mrr_idr": 9000000 },
+      { "month": 6,  "p1": 2, "p2": 1, "p3": 1, "p4": 0, "ring7": 2, "mrr_idr": 39000000 },
+      { "month": 9,  "p1": 3, "p2": 2, "p3": 1, "p4": 0, "ring7": 3, "mrr_idr": 62000000 },
+      { "month": 12, "p1": 4, "p2": 3, "p3": 2, "p4": 0, "ring7": 4, "mrr_idr": 104000000 },
+      { "month": 15, "p1": 5, "p2": 4, "p3": 2, "p4": 1, "ring7": 5, "mrr_idr": 180000000 },
+      { "month": 18, "p1": 6, "p2": 5, "p3": 3, "p4": 1, "ring7": 6, "mrr_idr": 220000000 }
+    ],
+    "break_even_trigger_mrr_idr": 50000000,
+    "break_even_expected_month": "M10-M12 (Feb-Apr 2027)"
+  }
+}

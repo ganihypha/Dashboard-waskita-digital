@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "meta": {
+    "title": "Sovereign Workforce OS — AI Workforce Map (7 AI-Role × 5-Layer Runtime)",
+    "description": "Machine-readable mirror of DOC 11 §3 (7 AI-Role JD) + DOC 12 (5-Layer technical spec). DOC 11 is source of truth for sales pricing; DOC 12 for technical config.",
+    "version": "1.0.0",
+    "generated_at": "2026-04-23",
+    "umbrella": "Sovereign Workforce OS",
+    "owner": "Haidar Faras Maulia",
+    "org": "PT Waskita Cakrawarti Digital",
+    "classification": "INTERNAL — FOUNDER LEVEL — CONFIDENTIAL",
+    "source_of_truth": {
+      "roles_jd": "docs/canon/11-MASTER-DEEP-CRYSTAL.md §3 v1.0",
+      "technical": "docs/canon/12-AI-WORKFORCE-TECHNICAL-ARCHITECTURE.md v1.0"
+    },
+    "adr_reference": "ADR-011..015 (DOC 12 Appendix B)",
+    "price_freeze_until": "2026-10-22",
+    "currency_pricing": "IDR",
+    "currency_budget": "USD"
+  },
+  "runtime_layers": [
+    {
+      "layer": "A",
+      "name": "Role Registry",
+      "purpose": "Registry of AI-employees: mission, tools, budget, approval, escalation",
+      "repo_owner": "Lane-eco-budget-control-system",
+      "layer_dominance": "L2",
+      "primary_tables": ["ai_roles", "ai_role_budget_usage", "ai_role_history"],
+      "build_phase": "F2",
+      "status": "schema_draft"
+    },
+    {
+      "layer": "B",
+      "name": "Work Queue",
+      "purpose": "Ticket system for all agent work",
+      "repo_owner": "Lane-eco-budget-control-system",
+      "repo_secondary": "webapp",
+      "layer_dominance": "L2",
+      "primary_tables": ["work_tickets", "work_ticket_steps"],
+      "cache": "KV namespace (active_tickets:<tenant_id>, TTL 60s)",
+      "build_phase": "F2",
+      "status": "schema_draft"
+    },
+    {
+      "layer": "C",
+      "name": "Execution Graph",
+      "purpose": "Runtime execution of AI-role: LLM call, tool use, handoff, approval gate",
+      "repo_owner": "Sovereign-ecosystem",
+      "layer_dominance": "L3",
+      "framework_primary": "LangGraph (F3+)",
+      "framework_secondary": "OpenAI Agents SDK pattern (routing), smolagents (utility)",
+      "runtime": "Cloudflare Workers + Durable Objects + R2 checkpoint",
+      "build_phase": "F3",
+      "status": "placeholder"
+    },
+    {
+      "layer": "D",
+      "name": "Governance Ledger",
+      "purpose": "Immutable WORM log of all agent actions",
+      "repo_owner": "Sovereign-os-platform",
+      "layer_dominance": "L1",
+      "primary_tables": ["governance_events", "policy_rules"],
+      "worm_trigger": true,
+      "backup": "Daily D1 → R2",
+      "hash_chain": "SHA256 input/output + JWT approval_signature",
+      "build_phase": "F2 (WORM) + F3 (policy engine)",
+      "status": "live_basic"
+    },
+    {
+      "layer": "E",
+      "name": "Founder Console",
+      "purpose": "Mobile-first UI for assign, approve, monitor AI workforce",
+      "repo_owner": "webapp",
+      "layer_dominance": "Hub (+ L3 shell)",
+      "ui_tech": "Hono JSX + Tailwind + HTMX",
+      "mobile_first": true,
+      "push_notification": "F3+",
+      "build_phase": "F1 (basic) + F2 (approval flow) + F3 (push)",
+      "status": "live_basic"
+    }
+  ],
+  "ai_roles": [
+    {
+      "id": "ai-growth-op-v1",
+      "role_name": "AI Growth Operator",
+      "mission": "Menghasilkan 24/7 aset GTM: draft konten, repurposing, SEO clustering, email nurture, landing copy, KPI summary mingguan.",
+      "ring_primary": 3,
+      "ring_secondary": 2,
+      "ring_include": [4, 5],
+      "tools_allowed": ["web_search", "llm_call", "image_prompt_gen", "seo_check"],
+      "tools_forbidden": ["social_post_direct", "paid_ads_spend", "db_write_production"],
+      "budget_daily_usd": 3.0,
+      "budget_monthly_usd": 90.0,
+      "approval_gate": {
+        "publish_action": "require_human",
+        "draft_action": "auto_ok"
+      },
+      "escalation": {
+        "on": "brand_voice_violation_x3",
+        "action": "pause_notify_founder"
+      },
+      "kpi": {
+        "draft_per_week": 20,
+        "accept_rate": 0.7,
+        "canon_violation": 0
+      },
+      "sales_price_add_on_idr_per_month": 2000000,
+      "canon_rule": "Canon #16 — payload, tidak standalone"
+    },
+    {
+      "id": "ai-sdr-op-v1",
+      "role_name": "AI SDR Operator",
+      "mission": "Prospect research, ICP matching, first-message drafting, follow-up cadence, CRM hygiene, meeting prep brief.",
+      "ring_primary": 3,
+      "ring_secondary": 2,
+      "ring_include": [4, 5, 7],
+      "tools_allowed": ["web_search", "linkedin_api", "llm_call", "crm_read_write", "email_draft"],
+      "tools_forbidden": ["bulk_send_over_50_per_day", "paid_enrichment_over_5usd_per_day", "auto_book_meeting"],
+      "budget_daily_usd": 3.0,
+      "budget_monthly_usd": 90.0,
+      "approval_gate": {
+        "first_outreach_per_icp": "require_human",
+        "follow_up_in_cadence": "auto_ok_max_4_touches"
+      },
+      "escalation": {
+        "on": "negative_reply_x3",
+        "action": "human_takeover"
+      },
+      "kpi": {
+        "outreach_per_week": 30,
+        "reply_rate": 0.05,
+        "booked_demo_per_week": 2
+      },
+      "sales_price_add_on_idr_per_month": 2500000,
+      "canon_rule": "Canon #16 — payload, tidak standalone"
+    },
+    {
+      "id": "ai-support-op-v1",
+      "role_name": "AI Support & Docs Operator",
+      "mission": "FAQ answering, ticket triage, docs draft, onboarding checklist, issue summarization, escalation routing.",
+      "ring_primary": 3,
+      "ring_secondary": 4,
+      "ring_include": [5],
+      "ring_template_in": [6],
+      "tools_allowed": ["intercom_read", "docs_read_write", "llm_call", "knowledge_base_search"],
+      "tools_forbidden": ["direct_reply_without_approve_unless_confidence_95", "refund_or_credit"],
+      "budget_daily_usd": 1.5,
+      "budget_monthly_usd": 45.0,
+      "approval_gate": {
+        "reply_tier_T3_or_higher": "require_human",
+        "faq_auto_reply_tier_T1_T2": "auto_if_confidence_over_95_with_human_cc"
+      },
+      "escalation": {
+        "on": "sentiment_negative_or_enterprise_customer",
+        "action": "route_to_human_immediate"
+      },
+      "kpi": {
+        "first_response_under_2h_pct": 0.8,
+        "csat": 4.0,
+        "auto_resolved_pct": 0.6
+      },
+      "sales_price_add_on_idr_per_month": 1500000,
+      "canon_rule": "Canon #16 — payload, tidak standalone"
+    },
+    {
+      "id": "ai-finance-op-v1",
+      "role_name": "AI Finance Ops Assistant",
+      "mission": "Invoice prep, contract checklist, payment reminder, monthly cashflow labeling, compliance reminder, document routing.",
+      "ring_primary": 3,
+      "ring_include_suite": [5],
+      "ring_consult": [7],
+      "tools_allowed": ["jurnal_api_read", "xendit_read", "email_draft", "calendar_read"],
+      "tools_forbidden": ["actual_payment_transfer", "tax_filing_submission", "contract_digital_signature"],
+      "budget_daily_usd": 2.0,
+      "budget_monthly_usd": 60.0,
+      "approval_gate": {
+        "any_action_over_500k_idr": "require_human",
+        "tax_compliance": "always_human_final"
+      },
+      "escalation": {
+        "on": "anomaly_invoice_mismatch_or_late_over_7_days",
+        "action": "immediate_human_alert"
+      },
+      "kpi": {
+        "invoice_accuracy_pct": 0.95,
+        "compliance_miss": 0,
+        "reminder_delay_hours_max": 2
+      },
+      "sales_price_add_on_idr_per_month": 2000000,
+      "canon_rule": "Canon #16 — payload, tidak standalone; Canon #1 human gate wajib"
+    },
+    {
+      "id": "ai-research-op-v1",
+      "role_name": "AI Research & Market Intel",
+      "mission": "Competitor watch, market trend digest, buyer brief, insight summary untuk founder decision-making.",
+      "ring_primary": 4,
+      "ring_primary_core_product": "I — Revenue Intelligence Chamber",
+      "ring_secondary": 3,
+      "ring_include_suite": [5],
+      "ring_consult": [7],
+      "tools_allowed": ["web_search", "rss_feed", "google_alerts_proxy", "linkedin_scrape_limited", "llm_call"],
+      "tools_forbidden": ["paywall_scrape", "personal_pii", "phishing_pretend_identity"],
+      "budget_daily_usd": 3.0,
+      "budget_monthly_usd": 90.0,
+      "approval_gate": {
+        "daily_digest_readonly": "no_gate",
+        "external_publish": "require_human"
+      },
+      "escalation": {
+        "on": "material_competitor_move_detected",
+        "action": "immediate_founder_alert_plus_brief"
+      },
+      "kpi": {
+        "digest_per_day": 1,
+        "deep_brief_per_week": 3,
+        "actionable_rating_pct": 0.8
+      },
+      "sales_price_add_on_idr_per_month": 3000000,
+      "canon_rule": "Ring 4 CORE payload; suite include di Ring 5"
+    },
+    {
+      "id": "ai-qa-op-v1",
+      "role_name": "AI QA / Release Analyst",
+      "mission": "Release notes drafting, test checklist, anomaly detection, bug summary, postmortem analysis.",
+      "ring_primary": 3,
+      "ring_include_suite": [5],
+      "tools_allowed": ["github_api_read", "sentry_api_read", "llm_call", "slack_discord_alert"],
+      "tools_forbidden": ["merge_pr", "deploy_production", "create_delete_production_branch"],
+      "budget_daily_usd": 2.0,
+      "budget_monthly_usd": 60.0,
+      "approval_gate": {
+        "release_note_publish": "require_human"
+      },
+      "escalation": {
+        "on": "p1_incident_detected_or_error_rate_spike",
+        "action": "immediate_founder_plus_oncall_alert"
+      },
+      "kpi": {
+        "release_note_accuracy_pct": 0.95,
+        "p1_detection_latency_hours_max": 1,
+        "postmortem_per_month": 2
+      },
+      "sales_price_add_on_idr_per_month": 2000000,
+      "canon_rule": "Canon #16 — payload, tidak standalone"
+    },
+    {
+      "id": "ai-copilot-v1",
+      "role_name": "Founder Copilot Chamber",
+      "mission": "Daily briefing, anomaly alerts, revenue summary, blocker escalation, approval requests, canon freeze proposal.",
+      "ring_primary": 4,
+      "ring_primary_core_product": "G — Founder Command Center (flagship L3)",
+      "standalone_allowed": false,
+      "ring_include_suite": [5],
+      "tools_allowed": ["read_all_layers_A_B_C_D", "write_founder_briefs", "write_copilot_suggestions", "push_notification"],
+      "tools_forbidden": ["write_governance_events", "write_work_tickets", "write_ai_roles", "execute_any_action_without_approval"],
+      "budget_daily_usd": 5.0,
+      "budget_monthly_usd": 150.0,
+      "approval_gate": {
+        "any_action": "never_execute_always_propose_and_wait"
+      },
+      "escalation": {
+        "on": "critical_anomaly",
+        "action": "push_notification_to_founder_mobile"
+      },
+      "kpi": {
+        "daily_brief_read_per_week": 5,
+        "actionable_rating_pct": 0.8,
+        "spam_alert": 0
+      },
+      "sales_price_included_in_t4": true,
+      "canon_rule": "Canon #9 — nempel di Ring 4 webapp hub; Canon #1 propose-only"
+    }
+  ],
+  "sku_matrix": {
+    "description": "42 canonical SKUs from 7×7 Ring×AI-Role intersection. See DOC 11 §2.3.",
+    "allowed_combinations": [
+      { "ring": 1, "ai_roles": [], "note": "UMKM entry, no workforce" },
+      { "ring": 2, "ai_roles": ["growth", "sdr"], "note": "WL template, not standalone" },
+      { "ring": 3, "ai_roles": ["growth", "sdr", "support", "finance", "qa"], "note": "Add-on fleksibel" },
+      { "ring": 4, "ai_roles": ["research", "copilot", "growth", "sdr", "support", "finance", "qa"], "note": "Research + Copilot CORE, lainnya optional include" },
+      { "ring": 5, "ai_roles": "all_7", "note": "Enterprise Workforce Suite add-on +Rp 30 jt/mo" },
+      { "ring": 6, "ai_roles": ["growth", "support"], "note": "Template only, marketplace" },
+      { "ring": 7, "ai_roles": "all_7_consultative", "note": "Advisory mode, founder-level review" }
+    ],
+    "forbidden_combinations": [
+      { "ring": 1, "ai_roles": "any", "reason": "Canon #9 + #16 — UMKM tidak bundled AI workforce" },
+      { "ring": "any", "sku": "standalone_ai_role", "reason": "Canon #16 — AI-Role is Payload, never standalone SKU" },
+      { "ring": "any", "sku": "standalone_copilot", "reason": "Canon #9 — Copilot nempel Ring 4 webapp Hub only" }
+    ]
+  },
+  "canon_laws_technical_binding": [
+    {
+      "law_number": 1,
+      "name": "Human Intent Remains Layer 1",
+      "technical_binding": "approval_gate mandatory, Copilot propose-only"
+    },
+    {
+      "law_number": 8,
+      "name": "Tenant Isolation Non-Negotiable",
+      "technical_binding": "tenant_id di semua query D1, middleware tenantIsolationGuard"
+    },
+    {
+      "law_number": 12,
+      "name": "Human Confirmation Gate Mandatory",
+      "technical_binding": "approval_signature JWT + human_confirmed flag di governance_events"
+    },
+    {
+      "law_number": 17,
+      "name": "Every Agent Action Logs to Ledger",
+      "technical_binding": "Cloudflare Queues → governance_events append; bypass ledger = abort action"
+    },
+    {
+      "law_number": 18,
+      "name": "Framework is Commodity, Canon is Moat",
+      "technical_binding": "Framework swap via ADR; Canon enforcement di layer A, D runtime (bukan framework-dependent)"
+    }
+  ]
+}
